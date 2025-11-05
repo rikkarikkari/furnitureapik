@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Produk | FurnitureApik</title>
+  <link rel="stylesheet" href="css/product.css" />
+      <link rel = "stylesheet" href = "css/utilities.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel = "stylesheet" href = "css/main.css">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+  <div class="product-container bg-light-brown-color">
+    <div class="product-left">
+      <img id="mainImage" src="" alt="Foto Produk" class="main-image" />
+      <div class="thumbnail-container" id="thumbnailContainer"></div>
+    </div>
+
+    <div class="product-right">
+      <h1 id="productName"></h1>
+      <p id="productDesc" class="desc"></p>
+      <p class="price" id="productPrice"></p>
+
+
+
+      <!-- Tambahan bagian kuantitas -->
+      <div class="quantity-control">
+        <button id="minusBtn" class="qty-btn">-</button>
+        <input type="number" id="quantity" value="1" min="1" />
+        <button id="plusBtn" class="qty-btn">+</button>
+      </div>
+
+      <!-- Tombol kirim ke WhatsApp -->
+      <button 
+        id="addToCart" 
+        class="btn-add" 
+        data-name="Nama Produk Contoh"
+        data-price="250000">
+        Lanjutkan Pemesanan
+      </button>
+    </div>
+  </div>
+
+  
+  
+<script>
+    fetch("navbar.html")
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+    })
+    .catch(err => console.error("Gagal memuat navbar:", err));
+</script>
+<script>
+    fetch("footer.html")
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("footer").innerHTML = data;
+    })
+    .catch(err => console.error("Gagal memuat footer:", err));
+</script>
+
+
+  <script src="js/product.js"></script>
+  
+
+</body>
+<div id="footer"></div>
+</html>

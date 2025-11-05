@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --main-color: #3aaaf9;
+    --bg-light: #f9f9f9;
+    --text-dark: #333;
+    --text-light: #777;
+    --btn-color: #3aaaf9;
+    --btn-hover: #3297db;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.logo-icon {
+    width: 150px;
+    vertical-align: middle;
+}
+
+body {
+    background-color: #e9f3fb;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* ubah dari center ke flex-start */
+    min-height: 100vh; /* ubah dari height ke min-height */
+    padding: 40px 0; /* beri jarak atas bawah agar tidak nempel */
+    overflow-y: auto; /* pastikan bisa discroll */
+}
+
+
+
+.login-box {
+    background: white;
+    padding: 50px 60px;
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.brand {
+    color: var(--main-color);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+form {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    margin-left: 2px;
+}
+
+/* From Uiverse.io by Praashoo7 */ 
+/* .input {
+  border: none;
+  outline: none;
+  border-radius: 15px;
+  padding: 1em;
+  background-color: #b9b9b9;
+} */
+
+
+
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 5px rgba(58,170,249,0.2);
+}
+
+.form-footer {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.forgot {
+    color: var(--main-color);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.btn {
+    background-color: var(--btn-color);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.divider {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+    margin: 25px 0;
+    position: relative;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    width: 40%;
+    height: 1px;
+    background: #ddd;
+    top: 50%;
+}
+
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
+
+.btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn-google:hover {
+    background-color: #f3f3f3;
+}
+
+.btn-google img {
+    width: 20px;
+}
+
+.signup-text {
+    margin-top: 25px;
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.signup-text a {
+    color: var(--main-color);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Dua tombol berdampingan */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.button-group .btn {
+    flex: 1;
+}
+
+/* Tombol login utama */
+.login-btn {
+    background-color: var(--btn-color);
+    color: white;
+    border: 1px solid var(--btn-color);
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background-color: white;
+    color: var(--btn-color);
+}
+
+/* Tombol register */
+.register-btn {
+    background-color: white;
+    color: var(--btn-color);
+    border: 1px solid var(--btn-color);
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background-color: var(--btn-color);
+    color: white;
+}
+

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurnitureApik | Admin Produk</title>
+  <link rel="stylesheet" href="css/admin.css">
+
+<style>
+  /* Header admin dengan warna lembut */
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f1f1;
+    color: #130b0b;
+    padding: 15px 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .btn-logout {
+    background-color: #cb1100; /* merah muda lembut */
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn-logout:hover {
+    background-color: #070404; /* sedikit lebih gelap saat hover */
+  }
+</style>
+
+</head>
+<body>
+  <div class="admin-container">
+
+    <!-- 🔹 Header Admin -->
+    <div class="admin-header">
+      <h2>Panel Admin - FurnitureApik</h2>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <h2>Daftar Produk</h2>
+
+    <div class="actions">
+      <button id="addProductBtn" class="btn-primary">+ Tambah Produk</button>
+    </div>
+
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nama Produk</th>
+          <th>Harga</th>
+          <th>Deskripsi</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="productTableBody">
+        <!-- data produk akan dimasukkan lewat JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Popup Form Tambah/Edit Produk -->
+  <div class="popup" id="productPopup">
+    <div class="popup-content">
+      <h3 id="popupTitle">Tambah Produk</h3>
+      <form id="productForm">
+        
+        <label>Foto Produk:</label>
+        <input type="file" id="productImage" accept="image/*" multiple required />
+
+        <div class="preview-wrapper">
+          <img id="previewImage" class="preview-main" src="" alt="Preview Utama" />
+          <div class="preview-side" id="previewSide"></div>
+        </div>
+
+        <label>Nama Produk:</label>
+        <input type="text" id="productName" required />
+
+        <label>Harga (Rp):</label>
+        <input type="number" id="productPrice" required />
+
+        <label>Deskripsi:</label>
+        <textarea id="productDesc" rows="4" required></textarea>
+
+        <div class="form-buttons">
+          <button type="button" class="btn-secondary" id="cancelBtn">Batal</button>
+          <button type="submit" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+
+  <script>
+    // 🔒 Cek status login user
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+      alert("Silakan login terlebih dahulu!");
+      window.location.href = "login.html";
+    } else if (user.email !== "rikkarikku1@gmail.com") {
+      alert("Akses ditolak! Anda bukan admin.");
+      window.location.href = "index.html";
+    }
+
+    // 🚪 Fungsi Logout
+    function logout() {
+      localStorage.removeItem("user");
+      alert("Anda telah logout.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
